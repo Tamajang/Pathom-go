@@ -1,0 +1,19 @@
+{
+ "name": "backend",
+ "type": "module",
+ "private": true,
+ "scripts": {
+  "dev": "node --env-file=.env --watch src/server.js",
+  "db:init": "node --env-file=.env src/init.js",
+  "start": "node src/init.js && node src/server.js",
+  "import:osm": "node --env-file=.env src/import-osm.js"
+ },
+ "dependencies": {
+  "bcryptjs": "^2.4.3",
+  "express": "^4.21.2",
+  "jsonwebtoken": "^9.0.2",
+  "nodemailer": "^7.0.0",
+  "pathom-go": "file:..",
+  "pg": "^8.13.1"
+ }
+}

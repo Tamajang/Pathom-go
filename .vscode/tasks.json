@@ -1,0 +1,5 @@
+{"version":"2.0.0","tasks":[
+{"label":"1. ติดตั้ง","type":"shell","command":"npm run setup","problemMatcher":[]},
+{"label":"2. เปิดฐานข้อมูล","type":"shell","command":"docker compose up -d --wait","problemMatcher":[]},
+{"label":"3. สร้างตาราง","type":"shell","command":"npm run db:init","problemMatcher":[]},
+{"label":"4. รันเว็บ","type":"shell","command":"npm run dev","isBackground":true,"problemMatcher":[]}]}

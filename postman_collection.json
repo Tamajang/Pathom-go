@@ -1,0 +1,134 @@
+{
+ "info": {
+  "name": "PATHOM GO API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:3000/api"
+  },
+  {
+   "key": "token",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Login (admin)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/auth/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"admin@example.com\", \"password\": \"ChangeMe123!\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('token', pm.response.json().token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Register",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/auth/register",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Test\", \"email\": \"test@example.com\", \"password\": \"12345678\"}"
+    }
+   }
+  },
+  {
+   "name": "List places",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/places",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Add place",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/places",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"ทดสอบ\", \"category\": \"วัด\", \"description\": \"ทดสอบ\", \"lat\": 13.82, \"lng\": 100.06}"
+    }
+   }
+  },
+  {
+   "name": "Edit place",
+   "request": {
+    "method": "PUT",
+    "url": "{{base}}/places/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"ทดสอบ\", \"category\": \"วัด\", \"description\": \"ทดสอบ\", \"lat\": 13.82, \"lng\": 100.06}"
+    }
+   }
+  },
+  {
+   "name": "Delete place",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base}}/places/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ]
+   }
+  }
+ ]
+}
